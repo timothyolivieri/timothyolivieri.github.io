@@ -1,0 +1,68 @@
+window.onload = ()=> {
+    init();
+}
+
+async function init() {
+    document.body.addEventListener("pointerup", function(e) {
+        if(event.button === 0) {
+            touch(event);
+        }
+    });
+}
+
+async function touch(event) {
+    var target = event.target;
+    console.log(14, {event, target});
+
+    var elem = target.closest("#main-desktop block card box");
+    if(elem) {
+        var name = elem.querySelector('text').textContent;
+        controller.app.open(name);
+    }
+}
+
+window.controller = {};
+controller.app = {};
+controller.app.open = async function(name) {
+    var ppp = document.createElement("aside");
+    ppp.classList.add("aside-window");
+    ppp.style.height = "480px";
+    ppp.style.width = "720px"
+    ppp.innerHTML = `
+        <header>
+            <card class="window-app">
+                <section>
+                    <box>
+                        <row>
+                            <ico></ico>
+                            <text></text>
+                        </row>
+                    </box>
+                </section>
+            </card>
+            <card class="window-actions">
+                <section>
+                    <box>
+                        <row>
+                            <ico>
+                                <n class="gg-math-minus"></n>
+                            </ico>
+                            <ico>
+                                <n class="gg-maximize"></n>
+                            </ico>
+                            <ico>
+                                <n class="gg-close"></n>
+                            </ico>
+                        </row>
+                    </box>
+                </section>
+            </card>
+        </header>
+        <section>
+            <iframe></iframe>
+        </section>
+    `;
+    ppp.querySelector('.window-app text').textContent = name;
+    ppp.querySelector('iframe').src = "/" + name.toLowerCase();
+    document.getElementById("main-desktop").insertAdjacentHTML("beforeBegin", ppp.outerHTML);
+}

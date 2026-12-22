@@ -3,7 +3,48 @@ body {
     overflow: hidden;
 }
 
+.aside-window {
+    backdrop-filter: blur(5px);
+    display: flex;
+    display: -webkit-flex;
+    flex-direction: column;
+    outline: 1px solid;
+    overflow: hidden;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 123;
+}
+
+.aside-window > header {
+    border-bottom: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    height: 50px;
+    width: 100%;
+}
+
+.aside-window .window-app {
+    line-height: 50px;
+}
+
+.aside-window > section {
+    display: flex;
+    display: -webkit-flex;
+    flex: 1;
+    width: 100%;
+}
+
+.aside-window > section iframe {
+    height: 100%;
+    width: 100%;
+}
+
 .main-desktop {
+    bottom: 50px;
+    left: 0;
+    position: absolute;
+    top: 0;
     z-index: 0;
 }
 
@@ -34,9 +75,10 @@ body {
 }
 
 .main-desktop block card box text {
+    color: white;
     font-size: 13px;
-    line-height: 218x;
     text-align: center;
+    text-shadow: 1px 1px 2px black;
 }
 
 .nav-start {
@@ -45,7 +87,7 @@ body {
     left: 0;
     max-height: calc(100% - 50px);
     outline: 1px solid #000;
-    position: absolute;
+    position: FIXED;
     width: 240px;
     transform: translateY(calc(100% + 50px));
     transition: 0.3s transform;
@@ -63,9 +105,11 @@ body {
 
 .footer-taskbar {
     background: whitesmoke;
+    bottom: 0;
     display: flex;
     height: 50px;
     outline: 1px solid #000;
+    position: fixed;
     width: 100%;
     z-index: 12;
 }
@@ -110,6 +154,140 @@ body {
 }
 
 /*ICONS*/
+.gg-calculator {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 18px;
+  height: 22px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+.gg-calculator::after,
+.gg-calculator::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  background: currentColor;
+  top: 2px;
+  left: 2px;
+}
+.gg-calculator::after {
+  width: 2px;
+  box-shadow:
+    4px 0 0,
+    8px 0 0,
+    0 4px 0,
+    4px 4px 0,
+    8px 4px 0,
+    0 8px 0,
+    4px 8px 0,
+    8px 8px 0,
+    8px 6px 0;
+  top: 6px;
+}
+
+.gg-camera {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  border: 2px solid;
+  border-radius: 3px;
+  width: 18px;
+  height: 12px;
+  perspective: 24px;
+}
+.gg-camera::after,
+.gg-camera::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+.gg-camera::before {
+  border: 2px solid;
+  border-left-color: transparent;
+  transform: rotateY(-70deg);
+  width: 8px;
+  height: 8px;
+  right: -7px;
+  top: 0;
+}
+.gg-camera::after {
+  width: 10px;
+  height: 5px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  top: -5px;
+  right: 2px;
+  border-top-right-radius: 2px;
+}
+
+.gg-close {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 22px;
+  height: 22px;
+  border: 2px solid transparent;
+  border-radius: 40px;
+}
+.gg-close::after,
+.gg-close::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+  border-radius: 5px;
+  top: 8px;
+  left: 1px;
+}
+.gg-close::after {
+  transform: rotate(-45deg);
+}
+
+.gg-code-slash {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  transform: rotate(15deg) scale(var(--ggs, 1));
+  width: 2px;
+  height: 16px;
+  background: currentColor;
+}
+.gg-code-slash::after,
+.gg-code-slash::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: rotate(-60deg);
+}
+.gg-code-slash::before {
+  border-left: 2px solid;
+  border-top: 2px solid;
+  left: -8px;
+  top: 5px;
+}
+.gg-code-slash::after {
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  right: -8px;
+  top: 3px;
+}
+
 .gg-layout-list {
     transform: scale(var(--ggs, 1));
 }
@@ -135,4 +313,99 @@ body {
 }
 .gg-layout-list::before {
     top: 4px;
+}
+
+.gg-math-minus {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 10px;
+}
+
+.gg-maximize {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    transform: scale(var(--ggs, 1));
+    width: 14px;
+    height: 14px;
+    box-shadow:
+    -6px -6px 0 -4px,
+    6px 6px 0 -4px,
+    6px -6px 0 -4px,
+    -6px 6px 0 -4px;
+}
+
+.gg-sand-clock {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 12px;
+  height: 20px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+}
+.gg-sand-clock::after,
+.gg-sand-clock::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+.gg-sand-clock::before {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid;
+  left: 1px;
+}
+.gg-sand-clock::after {
+  width: 6px;
+  height: 6px;
+  border: 2px solid transparent;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  top: 0;
+  left: 3px;
+  box-shadow:
+    0 0 0 2px,
+    inset 2px 0 0;
+}
+
+.gg-user {
+  display: block;
+  transform: scale(var(--ggs, 1));
+  box-sizing: border-box;
+  width: 12px;
+  height: 18px;
+}
+.gg-user::after,
+.gg-user::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  border: 2px solid;
+}
+.gg-user::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 30px;
+  top: 0;
+  left: 2px;
+}
+.gg-user::after {
+  width: 12px;
+  height: 9px;
+  border-bottom: 0;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  top: 9px;
 }

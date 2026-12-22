@@ -1,13 +1,14 @@
 <html lang="en">
     <head>
+        <title>Launcher</title>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="./raw/asset/css/reset.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Desktop</title>
+        <link rel="stylesheet" href="./raw/asset/css/reset.css">
         <link href="style.css" rel="stylesheet">
+        <script src="script.js"></script>
     </head>
     <body>
-        <main class="main-desktop">
+        <main class="main-desktop" id="main-desktop">
             <blocks>
                 <block>
                     <section>
@@ -54,7 +55,7 @@
                         <box>
                             <row>
                                 <ico>
-                                    <n></n>
+                                    <n class="gg-calculator"></n>
                                 </ico>
                                 <text>Calculator</text>
                             </row>
@@ -62,7 +63,7 @@
                         <box>
                             <row>
                                 <ico>
-                                    <n></n>
+                                    <n class="gg-camera"></n>
                                 </ico>
                                 <text>Camera</text>
                             </row>
@@ -78,7 +79,7 @@
                         <box>
                             <row>
                                 <ico>
-                                    <n></n>
+                                    <n class="gg-code-slash"></n>
                                 </ico>
                                 <text>Gists</text>
                             </row>
@@ -94,7 +95,7 @@
                         <box>
                             <row>
                                 <ico>
-                                    <n></n>
+                                    <n class="gg-sand-clock"></n>
                                 </ico>
                                 <text>Time</text>
                             </row>
@@ -102,7 +103,7 @@
                         <box>
                             <row>
                                 <ico>
-                                    <n></n>
+                                    <n class="gg-user"></n>
                                 </ico>
                                 <text>Users</text>
                             </row>
@@ -111,7 +112,7 @@
                 </card>
             </section>
         </nav>
-        <footer class="footer-taskbar">
+        <footer class="footer-taskbar" id="footer-desktop">
             <row>
                 <card class="taskbar-menu">
                     <row>
