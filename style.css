@@ -62,7 +62,7 @@ body {
 
 .main-desktop block {
     height: 100%;
-    /* width: 100%; */
+    width: fit-content;
 }
 
 
@@ -71,6 +71,7 @@ body {
     flex-direction: column;
     flex-wrap: wrap;
     gap: 20px;
+    width: auto;
 }
 
 .main-desktop block card {
