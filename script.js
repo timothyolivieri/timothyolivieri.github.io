@@ -14,10 +14,23 @@ async function touch(event) {
     var target = event.target;
     console.log(14, {event, target});
 
+    document.getElementById('nav-start').classList.remove('active')
+
     var elem = target.closest("#main-desktop block card box");
     if(elem) {
         var name = elem.querySelector('text').textContent;
         controller.app.open(name);
+    }
+
+    var elem = target.closest(".aside-window");
+    if(elem) {
+        var actions = target.closest(".window-actions")
+        if(actions) {
+            var action = target.closest("ico");
+            if(action.querySelector(".gg-close")) {
+                elem.remove();
+            }
+        }
     }
 }
 
