@@ -75,7 +75,7 @@
     }
     html, body, main, page, pages, blocks {
         display: flex;
-        flex-direction: column;
+        /* flex-direction: column; */
         flex: 1;
         /* min-height: 100%; */
     }

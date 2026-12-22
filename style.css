@@ -62,13 +62,14 @@ body {
 
 .main-desktop block {
     height: 100%;
-    width: 100%;
+    /* width: 100%; */
 }
 
 
 .main-desktop block > section {
     display: flex;
     flex-direction: column;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
