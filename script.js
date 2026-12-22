@@ -30,6 +30,14 @@ async function touch(event) {
         }
     }
 
+    var elem = target.closest('.start-menu');
+    if(elem) {
+        var box = target.closest('box');
+        if(box) {
+            controller.app.open(box);
+        }
+    }
+
     var elem = target.closest(".menu-start");
     if(elem) {
         document.getElementById('nav-start').classList.toggle('active');
