@@ -1,0 +1,138 @@
+/*SHELL*/
+body {
+    overflow: hidden;
+}
+
+.main-desktop {
+    z-index: 0;
+}
+
+.main-desktop block {
+    height: 100%;
+    padding: 10px;
+    width: 100%;
+}
+
+
+.main-desktop block > section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-desktop block card {
+    width: 50px;
+}
+
+.main-desktop block card box > column {
+    gap: 5px;
+}
+
+.main-desktop block card box ico {
+    border-radius: 15%;
+    box-shadow: 0 0 10px -3px;
+}
+
+.main-desktop block card box text {
+    font-size: 13px;
+    line-height: 218x;
+    text-align: center;
+}
+
+.nav-start {
+    background: whitesmoke;
+    bottom: 50px;
+    left: 0;
+    max-height: calc(100% - 50px);
+    outline: 1px solid #000;
+    position: absolute;
+    width: 240px;
+    transform: translateY(calc(100% + 50px));
+    transition: 0.3s transform;
+    z-index: 1;
+}
+
+.nav-start.active {
+    transform: translateY(0);
+}
+
+.nav-start text {
+    flex: 1;
+    line-height: 50px;
+}
+
+.footer-taskbar {
+    background: whitesmoke;
+    display: flex;
+    height: 50px;
+    outline: 1px solid #000;
+    width: 100%;
+    z-index: 12;
+}
+
+.footer-taskbar .taskbar-menu {
+    backdrop-filter: blur(100px);
+    outline: 1px solid #000;
+}
+
+.footer-taskbar .taskbar-menu .menu-start {
+    
+}
+.footer-taskbar .taskbar-apps {
+    flex: 1;
+}
+
+.footer-taskbar .taskbar-time {
+    height: 50px;
+    outline: 1px solid #000;
+    width: 50px;
+}
+
+.footer-taskbar .taskbar-time .time-clock {
+    height: 50px;
+    width: 50px;
+}
+
+.footer-taskbar .taskbar-time .time-clock > section {
+    flex-wrap: wrap;
+}
+
+.footer-taskbar .taskbar-time .time-clock text {
+    align-items: center;
+    display: inline-flex;
+    font-family: Courier;
+    font-weight: bolder;
+    height: 25px;
+    justify-content: center;
+    line-height: 25px;
+    text-align: center;
+    width: 25px;
+}
+
+/*ICONS*/
+.gg-layout-list {
+    transform: scale(var(--ggs, 1));
+}
+.gg-layout-list,
+.gg-layout-list::after,
+.gg-layout-list::before {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    width: 10px;
+    height: 2px;
+    border-left: 6px double;
+    border-right: 4px solid;
+}
+.gg-layout-list::after,
+.gg-layout-list::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+}
+.gg-layout-list::after {
+    bottom: 4px;
+}
+.gg-layout-list::before {
+    top: 4px;
+}

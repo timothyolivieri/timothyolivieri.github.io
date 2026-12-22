@@ -1,30 +1,153 @@
-<html lang="en"><head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="./raw/asset/css/reset.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desktop</title>
-  </head>
-  <body>
-    <main>
-      <blocks>
-        <block>
-          <section></section>
-          <section></section>
-        </block>
-      </blocks>
-    </main>
-    <footer>
-      <row>
-        <card>
-          <row>
-            <box></box>
-            <box></box>
-          </row>
-        </card>
-        <card></card>
-        <card></card>
-      </row>
-    </footer>
-  
-
-</body></html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="./raw/asset/css/reset.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Desktop</title>
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+        <main class="main-desktop">
+            <blocks>
+                <block>
+                    <section>
+                        <card>
+                            <section>
+                                <box>
+                                    <column>
+                                        <ico>
+                                            <n></n>
+                                        </ico>
+                                        <text>CMS</text>
+                                    </column>
+                                </box>
+                            </section>
+                        </card>
+                        <card>
+                            <section>
+                                <box>
+                                    <column>
+                                        <ico>
+                                            <n></n>
+                                        </ico>
+                                        <text>Gists</text>
+                                    </column>
+                                </box>
+                            </section>
+                        </card>
+                    </section>
+                </block>
+            </blocks>
+        </main>
+        <nav class="nav-start" id="nav-start">
+            <section>
+                <card class="start-menu">
+                    <column>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Build</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Calculator</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Camera</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>CMS</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Gists</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Repos</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Time</text>
+                            </row>
+                        </box>
+                        <box>
+                            <row>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                                <text>Users</text>
+                            </row>
+                        </box>
+                    </column>
+                </card>
+            </section>
+        </nav>
+        <footer class="footer-taskbar">
+            <row>
+                <card class="taskbar-menu">
+                    <row>
+                        <box class="menu-start" onclick="document.getElementById('nav-start').classList.toggle('active')">
+                            <section>
+                                <ico>
+                                    <n class="gg-layout-list"></n>
+                                </ico>
+                            </section>
+                        </box>
+                    </row>
+                </card>
+                <card class="taskbar-apps">
+                    <row>
+                        <box>
+                            <section>
+                                <ico>
+                                    <n></n>
+                                </ico>
+                            </section>
+                        </box>
+                    </row>
+                </card>
+                <card class="taskbar-time">
+                    <row>
+                        <box class="time-clock">
+                            <section>
+                                <text>1</text>
+                                <text>2</text>
+                                <Text>0</Text>
+                                <text>0</text>
+                            </section>
+                        </box>
+                    </row>
+                </card>
+            </row>
+        </footer>
+    </body>
+</html>
