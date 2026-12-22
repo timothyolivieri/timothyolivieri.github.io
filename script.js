@@ -14,8 +14,6 @@ async function touch(event) {
     var target = event.target;
     console.log(14, {event, target});
 
-    document.getElementById('nav-start').classList.remove('active')
-
     var elem = target.closest("#main-desktop block card box");
     if(elem) {
         controller.app.open(elem);
@@ -30,6 +28,13 @@ async function touch(event) {
                 elem.remove();
             }
         }
+    }
+
+    var elem = target.closest(".menu-start");
+    if(elem) {
+        document.getElementById('nav-start').classList.toggle('active');
+    } else {
+        document.getElementById('nav-start').classList.remove('active')
     }
 }
 
