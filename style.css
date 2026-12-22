@@ -16,6 +16,16 @@ body {
     z-index: 1;
 }
 
+@media (max-width: 480px) {
+    .aside-window {
+        top: 0;
+        left: 0;
+        height: calc(100% - 50px) !important;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
 .aside-window > header {
     border-bottom: 1px solid black;
     display: flex;
