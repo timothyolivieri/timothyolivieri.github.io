@@ -18,8 +18,7 @@ async function touch(event) {
 
     var elem = target.closest("#main-desktop block card box");
     if(elem) {
-        var name = elem.querySelector('text').textContent;
-        controller.app.open(name);
+        controller.app.open(elem);
     }
 
     var elem = target.closest(".aside-window");
@@ -36,7 +35,7 @@ async function touch(event) {
 
 window.controller = {};
 controller.app = {};
-controller.app.open = async function(name) {
+controller.app.open = async function(target) {
     var ppp = document.createElement("aside");
     ppp.classList.add("aside-window");
     ppp.style.height = "480px";
@@ -75,7 +74,8 @@ controller.app.open = async function(name) {
             <iframe></iframe>
         </section>
     `;
-    ppp.querySelector('.window-app text').textContent = name;
-    ppp.querySelector('iframe').src = "/" + name.toLowerCase();
+    ppp.querySelector('.window-app ico').innerHTML = target.querySelector('ico').innerHTML;
+    ppp.querySelector('.window-app text').textContent = target.querySelector('text').textContent;
+    ppp.querySelector('iframe').src = "/" + target.querySelector('text').textContent.toLowerCase();
     document.getElementById("main-desktop").insertAdjacentHTML("beforeBegin", ppp.outerHTML);
 }
