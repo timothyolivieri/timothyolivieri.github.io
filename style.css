@@ -13,7 +13,7 @@ body {
     position: fixed;
     top: 20px;
     left: 20px;
-    z-index: 123;
+    z-index: 1;
 }
 
 .aside-window > header {
@@ -92,7 +92,7 @@ body {
     width: 240px;
     transform: translateY(calc(100% + 50px));
     transition: 0.3s transform;
-    z-index: 1;
+    z-index: 12;
 }
 
 .nav-start.active {
@@ -112,7 +112,7 @@ body {
     outline: 1px solid #000;
     position: fixed;
     width: 100%;
-    z-index: 12;
+    z-index: 123;
 }
 
 .footer-taskbar .taskbar-menu {
