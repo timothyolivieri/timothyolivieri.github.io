@@ -659,6 +659,55 @@ github.repos.repo = (owner,repo,settings)=>{
 }
 
 github.user = {};
+github.user.get = async(params)=>{
+    return new Promise((resolve,reject)=>{
+        const url = github.endpoint + "/user";
+        const a = (d)=>{
+            const data = JSON.parse(d);
+            resolve(data);
+        }
+        const b = (error)=>{
+            //console.log(1043, {error});
+            //alert(error.message.message);
+            reject(error);
+        }
+        const settings = {};
+        const accessToken = localStorage["github-token"];
+        accessToken ? settings.headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: "token " + accessToken
+        } : null;
+        ajax(url, settings).then(a).catch(b);
+    }
+    );
+}
+github.user.orgs = (params,settings)=>{
+    var params = params ? params : {};
+    var settings = settings ? settings : {};
+    console.log(params, settings);
+    return new Promise((resolve,reject)=>{
+        console.log(params);
+        const query = params.query ? "?" + new URLSearchParams(params.query).toString() : "";
+        const url = github.endpoint + "/user/orgs" + query;
+        const a = (d)=>{
+            const data = JSON.parse(d);
+            resolve(data);
+        }
+        const b = (error)=>{
+            console.log(error);
+            reject(error);
+        }
+        settings.cache = "reload";
+        const accessToken = localStorage["github-token"];
+        accessToken ? settings.headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: "token " + accessToken
+        } : null;
+        console.log(url, settings);
+        ajax(url, settings).then(a).catch(b);
+    }
+    );
+};
 github.user.repos = (params,settings)=>{
     settings ? null : settings = {};
     return new Promise(function(resolve, reject) {
